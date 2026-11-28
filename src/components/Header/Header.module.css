@@ -189,30 +189,47 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 900px) and (min-width: 601px) {
   .container {
-    gap: 12px;
+    min-height: 72px;
+    padding-inline: 24px;
+    gap: 0;
+  }
+
+  .logo {
+    width: 60px;
+    height: 40px;
   }
 
   .nav {
-    gap: 9px;
+    gap: 16px;
+    margin-left: 33px;
   }
 
   .navLink {
-    font-size: 12px;
+    font-size: 16px;
   }
 
-  .language button,
-  .languageDivider {
-    font-size: 14px;
+  .actions {
+    gap: 0;
+    margin-left: 90px;
+  }
+
+  .language {
+    display: none;
   }
 
   .briefButton {
-    width: 125px;
+    width: 165px;
+    height: 40px;
     min-height: 40px;
-    font-size: 12px;
-    gap: 5px;
-    padding-inline: 6px;
+    padding: 0 12px;
+
+    box-sizing: border-box;
+    border-radius: 8px;
+
+    font-size: 18px;
+    line-height: 120%;
   }
 }
 
