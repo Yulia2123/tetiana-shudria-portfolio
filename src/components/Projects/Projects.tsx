@@ -57,6 +57,7 @@ export default function Projects() {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [outgoingImage, setOutgoingImage] = useState<string | null>(null);
   const [imageDirection, setImageDirection] = useState<"next" | "prev">("next");
+  const [showAllProjects, setShowAllProjects] = useState(false);
 
   const activeProject = projects[activeIndex];
 
@@ -293,6 +294,31 @@ export default function Projects() {
                   />
                 </svg>
               </Link>
+
+              <button
+                type="button"
+                className={css.showAllButton}
+                onClick={() => setShowAllProjects((prev) => !prev)}
+              >
+                <span>ПЕРЕГЛЯНУТИ ВСІ</span>
+
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 12H20M13 19L20 12L13 5"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
             </div>
           </div>
 
@@ -334,6 +360,68 @@ export default function Projects() {
             </div>
           </div>
         </div>
+
+        {showAllProjects && (
+          <div className={css.allProjects}>
+            {projects.map((project) => (
+              <article className={css.allProjectCard} key={project.slug}>
+                <div className={css.allProjectImage}>
+                  <Image
+                    src={project.images[0]}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 90vw"
+                    className={css.image}
+                  />
+                </div>
+
+                <div className={css.allProjectInfo}>
+                  <div className={css.allProjectText}>
+                    <h3 className={css.projectTitle}>{project.title}</h3>
+
+                    <p className={css.projectDescription}>
+                      {project.description}
+                    </p>
+
+                    <div className={css.tags}>
+                      {project.tags.map((tag) => (
+                        <span className={css.tag} key={tag}>
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <Link
+                    href={project.caseUrl}
+                    className={css.caseButton}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>ПЕРЕГЛЯНУТИ КЕЙС</span>
+
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4 12H20M13 19L20 12L13 5"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

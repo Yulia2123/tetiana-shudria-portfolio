@@ -80,24 +80,20 @@ export default function SkillsCloud({ skills }: SkillsCloudProps) {
         const itemWidth = element.offsetWidth;
         const itemHeight = element.offsetHeight;
 
-        const y = Math.max(
-          itemHeight / 2 + 4,
-          Math.min(
-            height - itemHeight / 2 - 4,
-            20 +
-              Math.random() * height * 0.35 +
-              verticalOffsets[index % verticalOffsets.length]
-          )
-        );
+        const topPositions = [
+          -100, -140, -80, -180, -120, -220, -160, -90, -200, -130,
+        ];
+
+        const y = topPositions[index % topPositions.length];
 
         return {
           element,
           width: itemWidth,
           height: itemHeight,
-          x: width + itemWidth / 2 + 80,
+          x: Math.random() * (width - itemWidth - 20) + itemWidth / 2 + 10,
           y,
           angle: angles[index % angles.length],
-          delay: index * 220,
+          delay: index * 120,
         };
       });
 
@@ -107,7 +103,7 @@ export default function SkillsCloud({ skills }: SkillsCloudProps) {
 
       const currentEngine = engine;
 
-      currentEngine.gravity.y = 0.65;
+      currentEngine.gravity.y = 0.5;
 
       const bodies = items.map((item) => {
         const body = Matter.Bodies.rectangle(
@@ -117,10 +113,10 @@ export default function SkillsCloud({ skills }: SkillsCloudProps) {
           item.height,
           {
             angle: item.angle,
-            restitution: 0.28,
-            friction: 0.05,
-            frictionStatic: 0.01,
-            frictionAir: 0.003,
+            restitution: 0.55,
+            friction: 0.04,
+            frictionStatic: 0.02,
+            frictionAir: 0.004,
           }
         );
 
@@ -135,7 +131,6 @@ export default function SkillsCloud({ skills }: SkillsCloudProps) {
 
       const wall = 100;
       const margin = 10;
-
       const walls = [
         Matter.Bodies.rectangle(
           width / 2,
@@ -146,15 +141,15 @@ export default function SkillsCloud({ skills }: SkillsCloudProps) {
         ),
 
         Matter.Bodies.rectangle(
-          width / 2,
           -wall / 2 + margin,
-          width + wall * 2,
+          height / 2,
           wall,
+          height + wall * 2,
           { isStatic: true }
         ),
 
         Matter.Bodies.rectangle(
-          -wall / 2 + margin,
+          width + wall / 2 + 2,
           height / 2,
           wall,
           height + wall * 2,
@@ -191,7 +186,6 @@ export default function SkillsCloud({ skills }: SkillsCloudProps) {
       let lastTime = performance.now();
       let startTime = lastTime;
       let settledFrames = 0;
-      let rightWallAdded = false;
 
       const animate = (time: number) => {
         if (isDisposed || engine !== currentEngine) return;
@@ -208,8 +202,8 @@ export default function SkillsCloud({ skills }: SkillsCloudProps) {
           const body = bodies[index];
 
           Matter.Body.setVelocity(body, {
-            x: -8 - Math.random() * 2,
-            y: -0.5 + Math.random() * 1.5,
+            x: -1 + Math.random() * 2,
+            y: 12 + Math.random() * 5,
           });
 
           Matter.Body.setAngularVelocity(body, 0);
@@ -220,25 +214,6 @@ export default function SkillsCloud({ skills }: SkillsCloudProps) {
         });
 
         Matter.Engine.update(currentEngine, delta);
-
-        if (!rightWallAdded && spawned.every(Boolean)) {
-          const allInside = bodies.every(
-            (body) => body.bounds.max.x <= width - margin
-          );
-
-          if (allInside) {
-            const rightWall = Matter.Bodies.rectangle(
-              width + wall / 2 - margin,
-              height / 2,
-              wall,
-              height + wall * 2,
-              { isStatic: true }
-            );
-
-            Matter.Composite.add(currentEngine.world, rightWall);
-            rightWallAdded = true;
-          }
-        }
 
         bodies.forEach((body, index) => {
           const item = items[index];
@@ -263,7 +238,7 @@ export default function SkillsCloud({ skills }: SkillsCloudProps) {
 
         settledFrames = isSettled ? settledFrames + 1 : 0;
 
-        if (settledFrames > 45 || elapsedTime > 10000) {
+        if (spawned.every(Boolean) && settledFrames > 60) {
           items.forEach(({ element }) => {
             element.style.willChange = "auto";
           });
