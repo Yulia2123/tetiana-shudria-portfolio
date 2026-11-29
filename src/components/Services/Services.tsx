@@ -10,7 +10,7 @@ const services = [
     description:
       "Для презентації одного продукту, послуги або спеціальної пропозиції на одній сторінці.",
     image:
-      "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Frame_48096010_izndcy.png",
+      "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Service_Image_4_ytukjd.png",
     imageAlt: "Дизайн лендингу",
   },
   {
@@ -47,7 +47,7 @@ export default function Services() {
   const activeService = services[activeIndex];
 
   useEffect(() => {
-    const mobileQuery = window.matchMedia("(max-width: 390px)");
+    const mobileQuery = window.matchMedia("(max-width: 600px)");
 
     let observer: IntersectionObserver | null = null;
 
@@ -140,7 +140,7 @@ export default function Services() {
                         src={service.image}
                         alt={service.imageAlt}
                         fill
-                        sizes="(max-width: 390px) 350px, 0px"
+                        sizes="(max-width: 600px) 350px, 0px"
                         className={css.serviceImage}
                       />
                     </div>
