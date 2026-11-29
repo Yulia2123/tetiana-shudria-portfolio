@@ -262,21 +262,30 @@ main > *:nth-child(n + 3) {
   margin-top: var(--section-spacing);
 }
 
+main + footer {
+  margin-top: var(--section-spacing);
+}
+
 main {
   padding-top: 116px;
 }
 
-@media (max-width: 390px) {
+@media (max-width: 600px) {
   main > *:nth-child(n + 3) {
     margin-top: 0;
   }
+
+  main + footer {
+    margin-top: 0;
+  }
+
   :root {
     --container-padding: 20px;
     --section-spacing: 60px;
   }
 
   main {
-    padding-top: 80;
+    padding-top: 80px;
   }
 
   .container {

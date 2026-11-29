@@ -114,7 +114,7 @@ export default function SkillsCloud({ skills }: SkillsCloudProps) {
           {
             angle: item.angle,
             restitution: 0.55,
-            friction: 0.04,
+            friction: 0.03,
             frictionStatic: 0.02,
             frictionAir: 0.004,
           }
