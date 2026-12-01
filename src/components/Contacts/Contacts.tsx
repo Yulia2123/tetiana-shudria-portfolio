@@ -34,8 +34,12 @@ export default function Contacts() {
   });
 
   const validateField = (name: FieldName, value: string) => {
-    if (name === "name" || name === "phone") {
-      return !value.trim();
+    if (name === "name") {
+      return value.trim().length < 3;
+    }
+
+    if (name === "phone") {
+      return !/^\d+$/.test(value);
     }
 
     if (name === "email" && value.trim()) {
@@ -185,9 +189,13 @@ export default function Contacts() {
               placeholder="Прізвище Ім’я"
               required
               value={formValues.name}
-              onChange={(e) =>
-                setFormValues({ ...formValues, name: e.target.value })
-              }
+              onChange={(e) => {
+                const value = e.target.value;
+
+                if (/^[a-zA-Zа-яА-ЯіІїЇєЄґҐ'’\-\s]*$/.test(value)) {
+                  setFormValues({ ...formValues, name: value });
+                }
+              }}
               onBlur={handleBlur}
               aria-invalid={errors.name}
             />
@@ -203,7 +211,10 @@ export default function Contacts() {
               required
               value={formValues.phone}
               onChange={(e) =>
-                setFormValues({ ...formValues, phone: e.target.value })
+                setFormValues({
+                  ...formValues,
+                  phone: e.target.value.replace(/\D/g, ""),
+                })
               }
               onBlur={handleBlur}
               aria-invalid={errors.phone}
