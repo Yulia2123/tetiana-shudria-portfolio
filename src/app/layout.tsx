@@ -25,6 +25,10 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   title: "Tatiana Shudria | Portfolio",
   description: "Personal portfolio of Tatiana Shudria",
+
+  icons: {
+    icon: "/icons/favicon.svg",
+  },
 };
 
 export default function RootLayout({
