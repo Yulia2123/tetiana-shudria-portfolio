@@ -23,11 +23,36 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Tatiana Shudria | Portfolio",
-  description: "Personal portfolio of Tatiana Shudria",
+  metadataBase: new URL("https://tetiana-shudria-portfolio.burcob.online"),
+
+  title: {
+    default: "Tetiana Shudria | UI/UX Designer",
+    template: "%s | Tetiana Shudria",
+  },
+
+  description:
+    "Тетяна Шудрія — UI/UX Design. Створюю дизайн сайтів, вебінтерфейсів і мобільних застосунків. Поєдную продуману структуру, зручність взаємодії та виразний візуальний стиль.",
 
   icons: {
     icon: "/icons/favicon.svg",
+  },
+
+  alternates: {
+    canonical: "/",
+  },
+
+  openGraph: {
+    type: "website",
+    locale: "uk_UA",
+    url: "/",
+    title: "Tetiana Shudria | UI/UX Designer",
+    description: "Website design, UX/UI and responsive digital interfaces.",
+    siteName: "Tetiana Shudria Portfolio",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
   },
 
   verification: {
