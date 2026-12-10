@@ -29,6 +29,10 @@ export const metadata: Metadata = {
   icons: {
     icon: "/icons/favicon.svg",
   },
+
+  verification: {
+    google: "J84X6ezOA1kFJcJ3AwBq5vjTyHLvPcf9Pc4g_u95bKw",
+  },
 };
 
 export default function RootLayout({
